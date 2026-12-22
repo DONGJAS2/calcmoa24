@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>페이지 방문 통계</title></head><body><script>(function count(cfg) {
+  if(location.origin!==cfg.origin||location.search||location.hash||window.top===window.self)return;
+  const frame=window.frameElement;
+  if(!frame||!frame.isConnected||frame.dataset.statsAllowed!=='yes'||parent.location.origin!==cfg.origin)return;
+  const canonical=frame.dataset.canonical;
+  if(typeof canonical!=='string'||!canonical.startsWith(cfg.origin+'/'))return;
+  const slug=canonical.slice(cfg.origin.length+1);
+  if(!Object.hasOwn(cfg.titles,slug))return;
+  if(parent.document.querySelector('link[rel="canonical"]')?.href!==canonical)return;
+  try{if(localStorage.getItem(cfg.brand+'-visit-stats-v1')==='no')return}catch{}
+  const page={page_title:cfg.titles[slug],page_location:canonical,page_referrer:'',ignore_referrer:true};
+  window.dataLayer=[];
+  const gtag=window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('set',{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('js',new Date());
+  gtag('config',cfg.id,{...page,send_page_view:false,cookie_domain:'none',cookie_path:'/',cookie_expires:15552000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure'});
+  gtag('event','page_view',{...page,send_to:cfg.id});
+  const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+cfg.id;document.head.append(tag);
+})({"id":"G-0QV7EM7R7E","brand":"계산모아24","mode":"입력값과 계산 결과","origin":"https://calcmoa24.com","publisher":"ca-pub-9264947296424606","titles":{"batch-work":"작업 처리량·소요 시간 계산기 | 계산모아24","screen-size":"화면 가로·세로 길이 계산기 | 계산모아24","fabric-cut":"원단 재단 수량 계산기 | 계산모아24","moving-box":"이삿짐 상자 수량 계획기 | 계산모아24","laundry-load":"세탁기 회차 계획기 | 계산모아24","map-scale":"지도 축척 거리 계산기 | 계산모아24","slope-angle":"경사율·경사각 변환 계산기 | 계산모아24","download-time":"파일 다운로드 소요시간 계산기 | 계산모아24","bike-cadence":"자전거 케이던스·속도 계산기 | 계산모아24","backup-growth":"백업 저장공간 증가 계산기 | 계산모아24","meeting-hours":"회의 총 투입시간 계산기 | 계산모아24","circle-arc":"원호 길이와 부채꼴 넓이 계산기 | 계산모아24","weighted-score":"시험 가중 평균 계산기 | 계산모아24","flooring-pack":"마루·장판 포장 수량 계산기 | 계산모아24","paint-coverage":"페인트 소요량 계산기 | 계산모아24","lecture-plan":"강의 수강 일정 계산기 | 계산모아24","carton-count":"소분 포장 상자 수 계산기 | 계산모아24","audio-storage":"무압축 음원 용량 계산기 | 계산모아24","video-storage":"영상 녹화 저장공간 계산기 | 계산모아24","wallpaper-roll":"벽지 롤 수 계산기 | 계산모아24","defect-yield":"검품 불량률·수율 계산기 | 계산모아24","round-tank":"원통형 통 물 용량 계산기 | 계산모아24","reading-plan":"책 읽기 분량 계획기 | 계산모아24","curtain-width":"커튼 완성 폭과 패널 계산기 | 계산모아24","volumetric-weight":"택배 부피중량 비교기 | 계산모아24","tile-pack":"타일 박스 수 계산기 | 계산모아24","camera-fov":"카메라 화각 계산기 | 계산모아24","rect-tank":"직사각 수조 물 용량 계산기 | 계산모아24","attendance-plan":"출석률 기록 계산기 | 계산모아24","soil-bed":"화분·텃밭 흙 부피 계산기 | 계산모아24","frame-length":"사각 액자 재료 길이 계산기 | 계산모아24","print-dpi":"픽셀·인쇄 해상도 계산기 | 계산모아24","label-sheet":"라벨지 필요 장수 계산기 | 계산모아24","event-seats":"행사 의자 배치 수량 계산기 | 계산모아24","playback-speed":"영상 배속 시청 시간 계산기 | 계산모아24","drink-event":"행사 음료 제공량 계산기 | 계산모아24","box-density":"물건 평균 부피당 질량 계산기 | 계산모아24","pallet-layer":"팔레트 한 층 적재 수량 계산기 | 계산모아24","monitor-ppi":"모니터 픽셀 밀도 계산기 | 계산모아24","target-score":"목표 평균 필요 점수 계산기 | 계산모아24","photo-storage":"사진 저장공간 계획기 | 계산모아24","sell-through":"재고 판매율 계산기 | 계산모아24","serving-trays":"행사 간식 트레이 수 계산기 | 계산모아24","paper-sheets":"양면 인쇄 종이 수 계산기 | 계산모아24","inventory-cover":"재고 소진 예상일 계산기 | 계산모아24"}});</script></body></html>
