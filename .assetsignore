@@ -1,0 +1,12 @@
+**/.git
+**/.git/**
+**/.wrangler
+**/.wrangler/**
+**/node_modules
+**/.DS_Store
+**/.github
+**/.env
+**/.env.*
+**/.dev.vars*
+README.md
+.assetsignore
