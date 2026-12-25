@@ -1,0 +1,19 @@
+.moa-scenario{margin-top:18px;padding:16px;border:1px solid #c6ddd6;border-radius:13px;background:#fafdfb;color:#173245}
+.moa-scenario h3{font-size:1.03rem;margin:0 0 6px;line-height:1.4}
+.moa-scenario p{margin:7px 0;font-size:.85rem;color:#405c68}
+.moa-scenario .scenario-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.moa-scenario button{color:#00644f;background:#fff;border:1px solid #7fae9e;padding:8px 11px;border-radius:8px;font-size:.87rem;font-weight:700;min-height:40px;line-height:1.35}
+.moa-scenario button:hover:not(:disabled){background:#e5f3ed}
+.moa-scenario button:disabled{opacity:.55;cursor:not-allowed}
+.moa-scenario :focus-visible{outline:3px solid #d99123;outline-offset:3px}
+.moa-scenario .scenario-scroll{max-width:100%;overflow:auto;margin-top:10px}
+.moa-scenario table{width:100%;min-width:360px;border-collapse:collapse;table-layout:auto;font-size:.85rem;font-variant-numeric:tabular-nums}
+.moa-scenario th,.moa-scenario td{padding:9px 8px;text-align:right;border-bottom:1px solid #d7e5df;vertical-align:top;white-space:nowrap}
+.moa-scenario th:first-child{text-align:left;white-space:normal;font-weight:650}
+.moa-scenario thead{background:#eaf4ee;color:#285446}
+.moa-scenario .scenario-delta{font-weight:750;color:#174e42}
+.moa-scenario .scenario-status:empty{display:none}
+.moa-scenario textarea{width:100%;min-height:130px;padding:12px;background:white;color:#173245;border:1px solid #7fae9e}
+.moa-scenario [hidden]{display:none!important}
+@media(max-width:440px){.moa-scenario{padding:12px}.moa-scenario .scenario-actions>button{flex:1 1 44%}}
+@media print{.moa-scenario .scenario-actions,.moa-scenario .scenario-status,.moa-scenario .scenario-copy-fallback{display:none!important}.moa-scenario .scenario-scroll{overflow:visible}.moa-scenario table{min-width:0}}

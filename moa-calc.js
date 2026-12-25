@@ -1,4 +1,28 @@
-'use strict';(()=>{const form=document.getElementById('calc'),{run,valid,units}=window.calcConfig,err=document.getElementById('err'),out=document.getElementById('results');function calculate(){const inputs=[...form.querySelectorAll('input')];const v=inputs.map(x=>x.valueAsNumber);if(inputs.some(x=>!x.validity.valid)||v.some(x=>!Number.isFinite(x))||!valid(...v)){err.textContent='입력 범위 또는 값의 관계를 확인하세요. 아래 계산 기준을 참고해 주세요.';out.hidden=true;return}const result=run(...v);if(result.some(x=>!Number.isFinite(x)||Math.abs(x)>Number.MAX_SAFE_INTEGER)){err.textContent='결과를 계산할 수 없습니다. 값을 확인해 주세요.';out.hidden=true;return}err.textContent='';out.hidden=false;result.forEach((x,i)=>{document.getElementById('o'+i).textContent=x.toLocaleString('ko-KR',{maximumFractionDigits:4})+' '+units[i]})}form.addEventListener('submit',e=>{e.preventDefault();calculate()});form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));calculate()})();
+'use strict';
+(()=>{
+  const form=document.getElementById('calc'),{run,valid,units}=window.calcConfig,err=document.getElementById('err'),out=document.getElementById('results');
+  const inputs=[...form.querySelectorAll('input')],outputs=units.map((_,i)=>document.getElementById('o'+i));
+  const scenario=window.MoaScenario?.mount({form,output:out,fields:inputs,outputs,units,locale:'ko-KR',title:document.querySelector('h1')?.textContent.trim()||'계산모아24'});
+  function fail(message){err.textContent=message;out.hidden=true;scenario?.update(null)}
+  function calculate(){
+    const v=inputs.map(x=>x.valueAsNumber);
+    try{
+      if(inputs.some(x=>!x.validity.valid)||v.some(x=>!Number.isFinite(x))||!valid(...v)){
+        fail('입력 범위 또는 값의 관계를 확인하세요. 아래 계산 기준을 참고해 주세요.');return;
+      }
+      const result=run(...v);
+      if(!Array.isArray(result)||result.length!==outputs.length||result.some(x=>!Number.isFinite(x)||Math.abs(x)>Number.MAX_SAFE_INTEGER)){
+        fail('결과를 계산할 수 없습니다. 값을 확인해 주세요.');return;
+      }
+      err.textContent='';out.hidden=false;
+      result.forEach((x,i)=>{outputs[i].textContent=x.toLocaleString('ko-KR',{maximumFractionDigits:4})+' '+units[i]});
+      scenario?.update(result);
+    }catch{fail('결과를 계산할 수 없습니다. 값을 확인해 주세요.')}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();calculate()});
+  form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));calculate();
+})();
+
 ;(function setup(cfg) {
   if(location.origin!==cfg.origin) return;
   const canonicalNode=document.querySelector('link[rel="canonical"]');
